@@ -2,6 +2,7 @@
 Main application
 """
 
+from html import escape
 from typing import List
 
 import streamlit as st
@@ -211,6 +212,17 @@ def display_qa_ui() -> None:
             handle_keypoints_submit()
 
 
+def format_chat_message(role: str, content: str) -> str:
+    """
+    Render untrusted chat content as plain text inside a styled block.
+
+    A blank line would end the HTML block and let the rest be read as Markdown,
+    which can load remote images, so line breaks become tags.
+    """
+    text = "<br>".join(escape(content).splitlines())
+    return f"<div class='chat-message-{role}'>{text}</div>"
+
+
 def handle_submit(user_input: str):
     """Handle the submission of the chat input."""
     with st.spinner("Fetching answer..."):
@@ -225,7 +237,7 @@ def handle_submit(user_input: str):
         reversed_chat_history = reversed(st.session_state.chat_history)
         for role, content in reversed_chat_history:
             st.markdown(
-                f"<div class='chat-message-{role}'>{content}</div>",
+                format_chat_message(role, content),
                 unsafe_allow_html=True,
             )
         st.markdown(" ")

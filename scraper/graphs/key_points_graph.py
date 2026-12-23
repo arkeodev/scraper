@@ -68,7 +68,6 @@ class KeyPointsGraph(GraphInterface):
 
             # Extract summary from the result dictionary
             summary = result.get("summary", None)
-            logging.info(f"Summary results: {summary}")
 
             if summary:
                 return summary

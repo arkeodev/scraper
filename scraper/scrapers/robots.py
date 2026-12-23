@@ -10,6 +10,7 @@ import requests
 
 from scraper.errors import RobotsTxtError
 from scraper.logging import safe_run
+from scraper.safe_http import REQUEST_TIMEOUT, public_only_session
 
 
 class RobotsTxtChecker:
@@ -25,7 +26,7 @@ class RobotsTxtChecker:
             base_url (str): The base URL of the website.
             requester (Optional[requests.Session]): An optional requests session for making HTTP requests.
         """
-        self.requester = requester or requests.Session()
+        self.requester = requester or public_only_session()
         self.rules: Dict[str, List[str]] = {}
         self.robots_url = self._create_robots_url(base_url)
 
@@ -51,7 +52,7 @@ class RobotsTxtChecker:
         Fetches and parses the robots.txt file.
         """
         try:
-            response = self.requester.get(self.robots_url)
+            response = self.requester.get(self.robots_url, timeout=REQUEST_TIMEOUT)
             response.raise_for_status()
             self._parse(response.text)
             logging.info("robots.txt fetched and parsed successfully.")

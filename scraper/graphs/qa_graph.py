@@ -73,7 +73,6 @@ class QAGraph(GraphInterface):
         Returns:
             The generated answer as a string, or None if no answer is found.
         """
-        logging.info(f"Received question: {prompt}")
         try:
             result, execution_info = self.graph.execute(
                 {"user_prompt": prompt, "doc": self.documents}
@@ -82,7 +81,6 @@ class QAGraph(GraphInterface):
 
             # Extract answers from the result dictionary
             returnings: dict = result.get("answer", {})
-            logging.info(f"Answers extracted: {returnings}")
 
             if returnings and len(returnings["answers"]) > 0:
                 most_relevant_answer = max(
@@ -92,7 +90,6 @@ class QAGraph(GraphInterface):
                 )
                 relevance = most_relevant_answer.get("relevance", 0)
                 source = returnings.get("source", "Unknown")
-                logging.info(f"Most relevant answer: {most_relevant_answer['text']}")
                 logging.info(f"Relevance: {relevance}")
                 logging.info(f"Source: {source}")
                 return f"{most_relevant_answer['text']}"
