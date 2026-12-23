@@ -13,7 +13,7 @@ langchain-openai==0.1.16
 langchain-huggingface==0.0.3
 faiss-cpu==1.8.0
 tika==2.6.0
-pytest==8.2.2
+pytest==9.0.3
 black==26.10.1
 pre-commit==3.7.1
 isort==5.13.2
