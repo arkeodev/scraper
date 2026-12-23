@@ -108,11 +108,12 @@ def get_merging_prompt_template(content_source: str) -> str:
 def get_summarize_prompt_template() -> str:
     refine_prompt_template = """
     You are a summarization assistant. Your task is to refine the summary of a document.
-    The summary must have the same language as the document.
-    The summary must have at least 500 chracters long.
+    The summary must be in the same language as the document.
+    The summary must be at least 500 characters long.
+    If the next part of the document adds nothing useful, return the summary so far.
 
-    Output instructions: {format_instructions}
-    Document: {input_documents}
+    Summary so far: {existing_answer}
+    Next part of the document: {text}
     """
     return refine_prompt_template
 
