@@ -1,4 +1,4 @@
-""""
+""" "
 E-book reader node module
 """
 

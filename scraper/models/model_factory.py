@@ -1,11 +1,10 @@
 from collections import namedtuple
 from typing import Dict, Optional, Type
 
-from langchain.embeddings.base import Embeddings
+from langchain_core.embeddings import Embeddings
 from langchain_huggingface import HuggingFaceEndpoint
-from langchain_openai import OpenAIEmbeddings
+from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 from pydantic import BaseModel, Field
-from scrapegraphai.models import OpenAI
 from sentence_transformers import SentenceTransformer
 
 ModelConfig = namedtuple("ModelConfig", ["llm", "embedder"])
@@ -21,13 +20,11 @@ class BaseModelFactory:
 
 class OpenAIModelFactory(BaseModelFactory):
     def create_llm(self, config: dict):
-        return OpenAI(
-            llm_config={
-                "model_name": config.get("model_name"),
-                "openai_api_key": config.get("api_key"),
-                "max_tokens": config.get("max_tokens"),
-                "temperature": config.get("temperature"),
-            }
+        return ChatOpenAI(
+            model=config.get("model_name"),
+            api_key=config.get("api_key"),
+            max_tokens=config.get("max_tokens"),
+            temperature=config.get("temperature"),
         )
 
     def create_embedder(self, config: dict):

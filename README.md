@@ -25,7 +25,7 @@ mole is a Streamlit app designed to facilitate web scraping, data storage, and q
 The application is hosted at [https://scraper-mole.streamlit.app/](https://scraper-mole.streamlit.app/).
 
 ## Run from Local
-To run the mole locally, follow these steps:
+To run the mole locally, you need Python 3.12 or newer. Follow these steps:
 
 1. **Create a virtual Python environment**:
     ```bash
