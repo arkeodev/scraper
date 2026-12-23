@@ -1,4 +1,4 @@
-streamlit==1.36.0
+streamlit==1.54.0
 requests==2.33.0
 beautifulsoup4==4.12.3
 playwright==1.43.0
