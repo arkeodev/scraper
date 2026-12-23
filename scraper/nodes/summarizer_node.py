@@ -5,9 +5,9 @@ Summarizer node module
 import logging
 from typing import List, Optional
 
-from langchain.chains.summarize import load_summarize_chain
-from langchain.docstore.document import Document
-from langchain.prompts import PromptTemplate
+from langchain_classic.chains.summarize import load_summarize_chain
+from langchain_core.documents import Document
+from langchain_core.prompts import PromptTemplate
 from scrapegraphai.nodes import BaseNode
 
 from scraper.utils import get_summarize_prompt_template
@@ -91,7 +91,7 @@ class Summarizer(BaseNode):
         summarize_chain = load_summarize_chain(
             llm=self.llm_model,
             chain_type="refine",
-            verbose=True,
+            verbose=False,
             refine_prompt=refine_prompt,
             return_intermediate_steps=False,
         )

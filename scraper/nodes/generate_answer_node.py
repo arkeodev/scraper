@@ -5,11 +5,11 @@ Answer generation node module
 import logging
 from typing import List, Optional
 
-from langchain.output_parsers import OutputFixingParser
-from langchain.prompts import PromptTemplate
-from langchain.schema import OutputParserException
+from langchain_classic.output_parsers import OutputFixingParser
 from langchain_core.documents import Document
+from langchain_core.exceptions import OutputParserException
 from langchain_core.output_parsers import JsonOutputParser
+from langchain_core.prompts import PromptTemplate
 from langchain_core.runnables import RunnableParallel
 from scrapegraphai.nodes import BaseNode
 from tqdm import tqdm

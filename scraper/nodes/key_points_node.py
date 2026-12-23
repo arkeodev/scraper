@@ -5,13 +5,12 @@ Key points node module
 import logging
 from typing import List, Optional
 
-from langchain import hub
-from langchain.chains.combine_documents.reduce import ReduceDocumentsChain
-from langchain.chains.combine_documents.stuff import StuffDocumentsChain
-from langchain.chains.llm import LLMChain
-from langchain.chains.mapreduce import MapReduceDocumentsChain
-from langchain.prompts import PromptTemplate
+from langchain_classic.chains.combine_documents.reduce import ReduceDocumentsChain
+from langchain_classic.chains.combine_documents.stuff import StuffDocumentsChain
+from langchain_classic.chains.llm import LLMChain
+from langchain_classic.chains.mapreduce import MapReduceDocumentsChain
 from langchain_core.documents import Document
+from langchain_core.prompts import PromptTemplate
 from langchain_text_splitters import CharacterTextSplitter
 from scrapegraphai.nodes import BaseNode
 

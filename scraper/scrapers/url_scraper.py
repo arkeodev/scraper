@@ -8,6 +8,7 @@ from typing import List
 from scrapegraphai.graphs import BaseGraph
 from scrapegraphai.nodes import FetchNode, ParseNode
 
+from scraper.safe_http import public_only_proxy_url
 from scraper.scrapers.scraper import Scraper
 
 
@@ -26,6 +27,7 @@ class UrlScraper(Scraper):
             node_config={
                 "verbose": True,
                 "headless": True,
+                "loader_kwargs": {"proxy": {"server": public_only_proxy_url()}},
             },
         )
 

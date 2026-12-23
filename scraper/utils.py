@@ -11,6 +11,7 @@ import trafilatura
 from readability import Document
 
 from scraper.errors import BrowserLaunchError, RobotsTxtError
+from scraper.safe_http import REQUEST_TIMEOUT, public_only_session
 from scraper.scrapers import EbookScraper, PdfScraper, UrlScraper
 from scraper.scrapers.robots import RobotsTxtChecker
 from scraper.scrapers.scraper import Scraper
@@ -184,7 +185,7 @@ def extract_text_trafilatura(html: str) -> str:
 
 def is_valid_url(url: str) -> bool:
     """
-    Validates the URL format.
+    Validates that the URL is an absolute HTTP or HTTPS address.
 
     Args:
         url (str): The URL to validate.
@@ -192,12 +193,8 @@ def is_valid_url(url: str) -> bool:
     Returns:
         bool: True if the URL is valid, False otherwise.
     """
-    from urllib.parse import urlparse
-
-    parsed = urlparse(url)  # Parse the URL.
-    return bool(parsed.scheme) and bool(
-        parsed.netloc
-    )  # Check if the URL has a scheme and network location.
+    parsed = urlparse(url)
+    return parsed.scheme in ("http", "https") and bool(parsed.hostname)
 
 
 def url_exists(url: str) -> bool:
@@ -211,8 +208,8 @@ def url_exists(url: str) -> bool:
         bool: True if the URL exists, False otherwise.
     """
     try:
-        response = requests.head(
-            url, allow_redirects=True, timeout=5
+        response = public_only_session().head(
+            url, allow_redirects=True, timeout=REQUEST_TIMEOUT
         )  # Send a HEAD request to the URL.
         return (
             response.status_code == 200

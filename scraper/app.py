@@ -3,9 +3,11 @@ Application main logic
 """
 
 import logging
+import tempfile
 from pathlib import Path
 from typing import List
 
+from scraper.config import Task
 from scraper.errors import PageScrapingError
 from scraper.graphs import QAGraph
 from scraper.graphs.base_graph import GraphInterface
@@ -82,26 +84,32 @@ def setup_dependencies():
 
 
 def scrape(session_state: dict) -> List[str]:
-    """Scrapes the given URL or PDF and processes the documents for question answering."""
-    logging.info(f"Scraping: {session_state.get('source')}")
-
+    """Scrapes the given URL or uploaded file into documents for the selected task."""
     selected_source = session_state.get("selected_source")
     source = session_state.get("source")
+    logging.info(f"Scraping a source of type: {selected_source.content_source}")
 
-    if not selected_source.is_url:
-        uploaded_file = source
-        source = str(save_uploaded_file(uploaded_file))
-        logging.info(f"File saved at: {source}")
-
-    # Use factory to get the appropriate scraper
-    scraper = get_scraper(selected_source.id, source)
-
-    documents = scraper.scrape()
+    if selected_source.is_url:
+        documents = get_scraper(selected_source.id, source).scrape()
+    else:
+        documents = scrape_uploaded_file(selected_source, source)
     if not documents:
-        logging.error("Scraper returned None for documents")
+        logging.error("Scraper returned no documents")
         raise PageScrapingError("Failed to scrape documents")
 
     return documents
+
+
+def scrape_uploaded_file(selected_source: Task, uploaded_file) -> List[str]:
+    """
+    Scrapes an uploaded file from a private directory that is deleted afterwards.
+
+    The client's file name is not used, so uploads cannot collide or choose a path.
+    """
+    with tempfile.TemporaryDirectory() as directory:
+        path = Path(directory) / f"upload.{selected_source.allowed_extensions[0]}"
+        path.write_bytes(uploaded_file.getvalue())
+        return get_scraper(selected_source.id, str(path)).scrape()
 
 
 def process_and_update_state(graph: GraphInterface, session_state: dict) -> None:
@@ -113,29 +121,6 @@ def process_and_update_state(graph: GraphInterface, session_state: dict) -> None
             "error_mes": "",
         }
     )
-
-
-def save_uploaded_file(uploaded_file, save_dir="/tmp"):
-    """
-    Saves an uploaded file to the specified directory and returns the path.
-    Works across Unix, macOS, and Windows.
-
-    Args:
-    uploaded_file: The uploaded file object from Streamlit.
-    save_dir: The directory to save the file. Defaults to '/tmp'.
-
-    Returns:
-    The path of the saved file as a pathlib.Path object.
-    """
-    save_directory = Path(save_dir)
-    save_directory.mkdir(parents=True, exist_ok=True)
-    file_path = save_directory / uploaded_file.name
-
-    # Write the file
-    with open(file_path, "wb") as f:
-        f.write(uploaded_file.getvalue())
-
-    return file_path
 
 
 def handle_error(exception: Exception, session_state: dict):
