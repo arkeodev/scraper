@@ -84,7 +84,7 @@ class Summarizer(BaseNode):
 
         refine_prompt_template = get_summarize_prompt_template()
         refine_prompt = PromptTemplate(
-            input_variables=["input_documents"],
+            input_variables=["existing_answer", "text"],
             template=refine_prompt_template,
         )
 
