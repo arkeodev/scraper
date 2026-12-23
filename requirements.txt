@@ -14,6 +14,6 @@ langchain-huggingface==0.0.3
 faiss-cpu==1.8.0
 tika==2.6.0
 pytest==8.2.2
-black==24.4.2
+black==26.10.1
 pre-commit==3.7.1
 isort==5.13.2
